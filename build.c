@@ -55,8 +55,6 @@ struct Build_Info
     Build_Flags flags;
 };
 
-
-
 // ak: Functions
 //=============================================================================
 
@@ -789,3 +787,4 @@ internal void build_log_tracef(Log_Level level, const char *format, ...)
     va_end(args);
     arena_scratch_end(scratch);
 }
+

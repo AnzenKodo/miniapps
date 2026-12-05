@@ -470,11 +470,11 @@ internal double log2_f64(double x);
 
 internal float sqrt_f32(float number);
 internal float rsqrt_f32(float a);
-internal float pow_f32(float a, float b);
+internal inline float pow_f32(float a, float b);
 
 internal double sqrt_f64(double number);
 internal double rsqrt_f64(double a);
-internal double pow_f64(double a, double b);
+internal inline double pow_f64(double a, double b);
 
 // TODO(ak): more power functions
 // - cbrt
@@ -516,7 +516,7 @@ internal double atan2_f64(double y, double x);
 
 // ak: Nearest integer floating-point operations ==============================
 
-internal float round_f32(float x);
+internal inline float round_f32(float x);
 internal float floor_f32(float x);
 internal float ceil_f32(float x);
 

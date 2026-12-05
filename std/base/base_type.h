@@ -141,7 +141,7 @@ struct F64Array
 #define global          static
 #define local_persist   static
 
-#if (COMPILER_MSVC || (COMPILER_CLANG && OS_WINDOWS)) && !(TOOLCHAIN_MINGW)
+#if (COMPILER_MSVC || (COMPILER_CLANG && OS_WINDOWS)) && !(CONTEXT_TOOLCHAIN_MINGW)
 #   pragma section(".rdata$", read)
 #   define read_only __declspec(allocate(".rdata$"))
 #elif COMPILER_CLANG && OS_LINUX
@@ -237,7 +237,7 @@ CheckNil(nil,p) ? \
     
 #ifdef __cplusplus
     #define HandlePack(type, ptr)       (type{ reinterpret_cast<uint64_t>(ptr) })
-    #define HandleUnpack(type, handle)  (reinterpret_cast<type *>((handle).u64[0]))
+    #define HandleUnpack(type, handle)  (reinterpret_cast<type *>((handle).id[0]))
 #else
     #define HandlePack(type, ptr)       ((type){ (uint64_t)(ptr) })
     #define HandleUnpack(type, handle)  ((type *)(uint64_t)((handle).id[0]))

@@ -10,7 +10,7 @@ Pre-built binaries can be downloaded from the [GitHub Releases](https://github.c
 
 Compile the build tool:
 ```sh
-clang build.cpp
+clang build.c
 ```
 For compiling, running, and additional build system options, see the help command:
 ```sh
