@@ -748,6 +748,7 @@ internal Vec2_F32 center_rng2_f32(Rng2_F32 rng);
 //=============================================================================
 
 internal uint32_t rand_u32(uint32_t seed);
+internal uint64_t hash_split_mix_64(uint64_t x);
 
 // ak: Color Operations
 //=============================================================================

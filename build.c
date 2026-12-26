@@ -398,7 +398,7 @@ internal uint64_t base_main(void)
     Str8 custom_args = STRUCT_ZERO;
     Str8 zig_args = STRUCT_ZERO;
     
-    Str8_Array *args = term_args_get();
+    Str8_Array *args = process_args_get();
     for (uint64_t i = 1; i < args->length; i++)
     {
         Str8 arg = args->v[i];
@@ -622,7 +622,7 @@ internal uint64_t base_main(void)
                 Fs_Walk *walk = fs_walk_begin(arena, str8(BUILD_SRC_DIR), 0);
                 for (Fs_Info fs_info = STRUCT_ZERO; fs_walk_next(arena, walk, &fs_info);)
                 {
-                    if (fs_info.props.flags & Fs_Property_Flag_IsFolder)
+                    if (fs_info.props.flags & Fs_File_Property_Flag_IsFolder)
                     {
                         continue;
                     }
@@ -787,4 +787,3 @@ internal void build_log_tracef(Log_Level level, const char *format, ...)
     va_end(args);
     arena_scratch_end(scratch);
 }
-

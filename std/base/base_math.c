@@ -690,6 +690,13 @@ internal uint32_t rand_u32(uint32_t seed)
     seed = (seed << 13) ^ seed;
     return ((seed * (seed * seed * 15731 + 789221) + 1376312589) & 0x7fffffff);
 }
+internal uint64_t hash_split_mix_64(uint64_t x)
+{
+    x += 0x9E3779B97F4A7C15ULL;
+    x = (x ^ (x >> 30)) * 0xBF58476D1CE4E5B9ULL;
+    x = (x ^ (x >> 27)) * 0x94D049BB133111EBULL;
+    return x ^ (x >> 31);
+}
 
 // ak: Color Operations
 //=============================================================================
