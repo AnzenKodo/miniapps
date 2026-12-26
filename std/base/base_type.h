@@ -13,15 +13,11 @@
 
 #include <stdint.h>
 #include <stddef.h>
+#include <stdbool.h>
 
 // ak: Base Types
 //=============================================================================
 
-#if LANGUAGE_C
-    #define _Bool bool;
-    #define true  1
-    #define false 0
-#endif
 typedef void Void_Proc(void);
 
 // ak: Base Type Array ========================================================
